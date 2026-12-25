@@ -21,7 +21,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 22px; pa
 .note { color: var(--muted); font-size: 14.5px; margin: 10px 0 12px; }
 .lines { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .line { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--line); } .line:first-child { border-top: 0; }
-.num { padding: 15px 0 0 15px; color: var(--muted); font-size: 14px; } .src { padding: 14px 18px 14px 6px; } .tgt { border-left: 1px solid var(--line); background: #fafbfe; }
+.num { padding: 15px 0 0 15px; color: var(--muted); font-size: 14px; } .src { padding: 14px 18px 14px 6px; } .tgt { border-left: 1px solid var(--line); }
 .text { display: block; width: 100%; border: 0; background: none; text-align: right; padding: 9px 18px; font-size: 20px; line-height: 1.75; cursor: text; min-height: 52px; } .text:hover { background: var(--lapis-soft); } .text.blank { color: var(--muted); font-size: 17px; }
 .tgt textarea { display: block; width: 100%; border: 0; padding: 9px 18px; font-size: 20px; line-height: 1.75; background: #fff; resize: vertical; }
 .issues { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0 14px 13px 6px; display: grid; gap: 6px; } .issues li { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; }
