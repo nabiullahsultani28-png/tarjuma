@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarjuma, checks for Pashto and Dari translations</title>
+  <meta name="description" content="Paste an English text and its Pashto or Dari translation. Tarjuma finds wrong numbers, a lost “not”, mixed letters and terms that don't match.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/naskh-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="assets/icon.svg" alt="" width="36" height="36"><div><h1>Tarjuma</h1><p>Checks English to Pashto and Dari translations</p></div></div>
+    <div class="langs" id="langs" role="group" aria-label="Translation language"></div>
+    <div class="tools">
+      <button type="button" class="main" id="paste">Paste your text</button>
+      <button type="button" id="copy">Copy translation</button>
+      <button type="button" id="report">Download report</button>
+      <button type="button" id="reset">Reset demo</button>
+    </div>
+  </header>
+  <main>
+    <section aria-label="Lines">
+      <div class="bar"><div class="counts" id="counts" role="group" aria-label="Show"></div><button type="button" class="fixall" id="fixall"></button></div>
+      <p class="note" id="note"></p>
+      <ol class="lines" id="lines"></ol>
+    </section>
+    <aside>
+      <section class="panel"><h2>What was found</h2><ul class="kinds" id="kinds"></ul></section>
+      <section class="panel"><h2>Agreed terms</h2><p>Words that have to be translated the same way every time.</p><table><thead><tr><th scope="col">English</th><th scope="col" id="term-lang"></th><th></th></tr></thead><tbody id="terms"></tbody></table>
+        <form id="term-form"><input id="term-en" required maxlength="40" aria-label="English term" placeholder="English"><input id="term-to" required maxlength="60" dir="rtl" aria-label="Translation of the term"><button type="submit">Add</button></form></section>
+      <section class="panel quiet"><h2>What it can't tell</h2><p>These checks catch slips. They don't judge meaning, tone or grammar. A person who knows the language has the last word.</p></section>
+    </aside>
+  </main>
+  <footer>Everything runs in this browser. No text is sent anywhere.</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="paste-form">
+      <h2 id="dialog-title">Paste your text</h2><p>One sentence on each line, in the same order on both sides.</p>
+      <div class="two"><label>English<textarea id="in-source" rows="10" required></textarea></label><label id="in-label">Translation<textarea id="in-target" rows="10" dir="rtl"></textarea></label></div>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="main">Check it</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

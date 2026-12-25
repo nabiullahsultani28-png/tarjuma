@@ -1,0 +1,11 @@
+{
+  "name": "tarjuma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks English to Pashto and Dari translations for wrong numbers, lost words and mixed letters.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}
